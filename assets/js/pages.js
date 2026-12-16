@@ -27,39 +27,59 @@ window.YL = window.YL || {};
   /* ---------- collection cards ----------
      The card shows the live drawn box — the real six cups in their real
      order — until the product photo for that collection is shot. */
+  /* ---------- collection cards ----------
+     Each card carries its own size switch (4 / 8 / 12 cups): the drawn
+     box, the cup list, the price and both buttons follow the choice, so
+     a ready box can be bought in any size without opening the builder. */
+  function colCard(c, occasion, sizeId) {
+    var box = YL.boxFromCollection(c, occasion, null, sizeId);
+    var sz = YL.boxSize(box);
+    var href = link({ collection: c.id, occasion: occasion, size: sz.id });
+    return '<a class="col-card__art" href="' + href + '" aria-label="' + esc(c.name) + ', ' + esc(sz.name) + '">' +
+      YL.giftBox(box, { compact: true }) + '</a>' +
+      '<div class="col-card__body">' +
+      '<span class="eyebrow">' + esc(c.tag) + '</span>' +
+      '<h3>' + esc(c.name) + '</h3>' +
+      '<p>' + esc(c.desc) + '</p>' +
+      '<div class="sizepick" role="group" aria-label="Size">' + YL.SIZES.map(function (s) {
+        var on = s.id === sz.id;
+        return '<button type="button" class="sizepick__btn' + (on ? ' is-on' : '') + '" data-size-of="' + c.id + '" data-size="' + s.id + '" aria-pressed="' + on + '">' +
+          '<b>' + s.cups + ' cups</b><small>' + esc(s.short) + (s.popular ? ' · popular' : '') + '</small><span>' + YL.money(s.price) + '</span></button>';
+      }).join('') + '</div>' +
+      '<ul class="col-card__cups">' + box.cups.map(function (id) {
+        var k = YL.getCandy(id);
+        return k ? '<li><i style="background:' + k.swatch + '"></i>' + esc(k.label) + '</li>' : '';
+      }).join('') + '</ul>' +
+      '<div class="col-card__foot"><b class="price">' + YL.money(sz.price) + '<small> · ' + esc(sz.name) + '</small></b>' +
+      '<div class="col-card__btns">' +
+      '<button type="button" class="btn btn--sm btn--gold" data-quick="' + c.id + '" data-size="' + sz.id + '">Add to cart</button>' +
+      '<a class="btn btn--sm btn--line" href="' + href + '">Personalise</a>' +
+      '</div></div></div>';
+  }
+
   YL.renderCollections = function (sel, list, occasion) {
     var host = $(sel);
     if (!host) return;
     list = list || YL.COLLECTIONS;
     host.innerHTML = '<div class="cols">' + list.map(function (c) {
-      var box = YL.boxFromCollection(c, occasion, null, YL.DEFAULT_SIZE);
-      return '<article class="col-card">' +
-        '<a class="col-card__art" href="' + link({ collection: c.id, occasion: occasion }) + '" aria-label="' + esc(c.name) + '">' +
-        YL.giftBox(box, { compact: true }) + '</a>' +
-        '<div class="col-card__body">' +
-        '<span class="eyebrow">' + esc(c.tag) + '</span>' +
-        '<h3>' + esc(c.name) + '</h3>' +
-        '<p>' + esc(c.desc) + '</p>' +
-        '<ul class="col-card__cups">' + box.cups.map(function (id) {
-          var k = YL.getCandy(id);
-          return k ? '<li><i style="background:' + k.swatch + '"></i>' + esc(k.label) + '</li>' : '';
-        }).join('') + '</ul>' +
-        '<div class="col-card__foot"><b class="price"><small>from</small> ' + YL.money(YL.SIZES[0].price) + '</b>' +
-        '<div class="col-card__btns">' +
-        '<a class="btn btn--sm btn--gold" href="' + link({ collection: c.id, occasion: occasion }) + '">Choose size &amp; personalise</a>' +
-        '<button type="button" class="btn btn--sm btn--line" data-quick="' + c.id + '">Quick add · ' + YL.getSize(YL.DEFAULT_SIZE).short + '</button>' +
-        '</div></div></div></article>';
+      return '<article class="col-card" data-col="' + c.id + '">' + colCard(c, occasion, YL.DEFAULT_SIZE) + '</article>';
     }).join('') + '</div>';
 
     host.addEventListener('click', function (e) {
+      var sw = e.target.closest('[data-size-of]');
+      if (sw) {
+        var card = sw.closest('.col-card');
+        card.innerHTML = colCard(YL.getCollection(sw.getAttribute('data-size-of')), occasion, sw.getAttribute('data-size'));
+        return;
+      }
       var b = e.target.closest('[data-quick]');
       if (!b) return;
       var col = YL.getCollection(b.getAttribute('data-quick'));
       /* straight from the shelf: our photos for the occasion */
-      var box = YL.boxFromCollection(col, occasion, 'ours', YL.DEFAULT_SIZE);
+      var box = YL.boxFromCollection(col, occasion, 'ours', b.getAttribute('data-size'));
       YL.addToCart(box, 1);
       YL.trackAdd && YL.trackAdd(box);
-      YL.toast(col.name + ' added — ' + YL.boxSize(box).name + ', our photos for ' + YL.getOccasion(box.occasion).name + '.');
+      YL.toast(col.name + ' added — ' + YL.boxSize(box).name + ', ' + YL.boxSize(box).cups + ' cups.');
     });
   };
 
