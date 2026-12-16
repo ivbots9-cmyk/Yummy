@@ -126,8 +126,9 @@ window.YL = window.YL || {};
        colors   what the cup looks like, for the colour filter
        label    the short name printed on the cup sticker
        swatch   sticker / fallback colour
-       img      product photo (Shopify CDN). Empty = photo still to be
-                shot; the card draws the candy instead until it exists.
+       img      product photo (Shopify CDN, or a local file for the
+                studio renders we made for chocolate and hard candy).
+                Empty = the card draws the candy instead.
        group    'bears' | 'jolly' — single-colour variants that share
                 one tile and open a colour picker
        nuts     contains peanuts / tree nuts (shown on the card)
@@ -293,46 +294,46 @@ window.YL = window.YL || {};
     },
 
     /* ================= chocolate (house line) =================
-       Photos still to be shot — the cards draw the candy until then. */
+       Studio renders until real shots are taken — see assets/js/photos.js. */
     {
       id: 'choc-nonpareils', name: 'Milk Chocolate Nonpareils', label: 'Nonpareils', brand: 'Yummyland', maker: 'Albanese',
       types: ['chocolate'], diet: ['gluten-free'], colors: ['brown', 'white'], swatch: '#5a3521',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/choc-nonpareils.webp',
       about: 'Milk chocolate discs under a crunch of white sprinkles.',
       recipe: rc('lentil', '#5a3521', '#6b4028')
     },
     {
       id: 'choc-malt-balls', name: 'Milk Chocolate Malt Balls', label: 'Choco Delights', brand: 'Yummyland', maker: 'Albanese',
       types: ['chocolate'], diet: ['gluten-free'], colors: ['brown'], swatch: '#4e2c18', tag: 'Fan favourite',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/choc-malt-balls.webp',
       about: 'Light, crisp malt centres in smooth milk chocolate.',
       recipe: rc('ball', '#4e2c18', '#6b4028', '#5a3521')
     },
     {
       id: 'choc-pretzels', name: 'Milk Chocolate Pretzels', label: 'Choco Pretzels', brand: 'Yummyland', maker: 'Albanese',
       types: ['chocolate'], colors: ['brown'], swatch: '#6b4028',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/choc-pretzels.webp',
       about: 'Salty mini pretzels, fully coated in milk chocolate.',
       recipe: rc('pretzel', '#6b4028', '#5a3521')
     },
     {
       id: 'choc-gummi-bears', name: 'Chocolate Covered Gummi Bears', label: 'Choco Bears', brand: 'Yummyland', maker: 'Albanese',
       types: ['chocolate', 'gummies'], diet: ['gluten-free'], colors: ['brown'], swatch: '#5a3521', tag: 'New',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/choc-gummi-bears.webp',
       about: 'Our gummi bear inside a milk chocolate shell.',
       recipe: rc('bear', '#5a3521', '#6b4028')
     },
     {
       id: 'choc-peanuts', name: 'Milk Chocolate Peanuts', label: 'Choco Peanuts', brand: 'Yummyland', maker: 'Albanese',
       types: ['chocolate'], colors: ['brown'], swatch: '#6b4028', nuts: true,
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/choc-peanuts.webp',
       about: 'Roasted peanuts in thick milk chocolate. Contains peanuts.',
       recipe: rc('bean', '#6b4028', '#5a3521')
     },
     {
       id: 'rainbow-bites', name: 'Rainbow Chocolate Bites', label: 'Rainbow Bites', brand: 'Candy-coated',
       types: ['chocolate'], diet: ['gluten-free'], colors: ['rainbow'], swatch: '#e53935',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/rainbow-bites.webp',
       about: 'Candy-shelled chocolate beads in every colour. The cup everyone photographs.',
       recipe: rc('ball', '#e53935', '#fdd835', '#43a047', '#1e88e5', '#fb8c00')
     },
@@ -379,35 +380,35 @@ window.YL = window.YL || {};
     {
       id: 'starlight-mints', name: 'Starlight Peppermints', label: 'Starlight Mints', brand: 'Classic',
       types: ['hard'], diet: ['nut-free', 'gluten-free', 'dairy-free'], colors: ['red', 'white'], swatch: '#d62828',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/starlight-mints.webp',
       about: 'Red-and-white pinwheel mints, individually wrapped.',
       recipe: rc('swirl', { a: '#ffffff', b: '#d62828' })
     },
     {
       id: 'butterscotch', name: 'Butterscotch Discs', label: 'Butterscotch', brand: 'Classic',
       types: ['hard'], diet: ['nut-free', 'gluten-free', 'dairy-free'], colors: ['yellow'], swatch: '#d9a23b',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/butterscotch.webp',
       about: 'Golden, buttery, wrapped in gold foil-look film.',
       recipe: rc('wrapped', '#d9a23b')
     },
     {
       id: 'root-beer-barrels', name: 'Root Beer Barrels', label: 'Root Beer', brand: 'Classic',
       types: ['hard'], diet: ['nut-free', 'gluten-free', 'dairy-free'], colors: ['brown'], swatch: '#7a4a24',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/root-beer-barrels.webp',
       about: 'The candy-counter classic, individually wrapped.',
       recipe: rc('wrapped', '#7a4a24')
     },
     {
       id: 'cinnamon-discs', name: 'Cinnamon Discs', label: 'Cinnamon', brand: 'Classic',
       types: ['hard'], diet: ['nut-free', 'gluten-free', 'dairy-free'], colors: ['red'], swatch: '#b3122a',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/cinnamon-discs.webp',
       about: 'Deep red, warm cinnamon heat.',
       recipe: rc('lentil', '#b3122a', '#c8102e')
     },
     {
       id: 'lemon-drops', name: 'Sugared Lemon Drops', label: 'Lemon Drops', brand: 'Classic',
       types: ['hard', 'sour'], diet: ['nut-free', 'gluten-free', 'dairy-free'], colors: ['yellow'], swatch: '#f4d03f',
-      handle: '', img: '',
+      handle: '', img: 'assets/img/candy/lemon-drops.webp',
       about: 'Sugar-sanded lemon drops, sweet then tart.',
       recipe: sour(rc('lentil', '#f4d03f', '#f7dc6f'))
     }
