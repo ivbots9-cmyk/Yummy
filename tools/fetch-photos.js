@@ -67,9 +67,12 @@ if (mode === 'restore') {
 
 /* --------------------------------------------------------------- check */
 if (mode === 'check') {
+  /* the map is the truth: it may list re-encoded .webp copies */
+  const m = fs.readFileSync(MAP, 'utf8').match(/PHOTOS = (\{[\s\S]*?\});/);
+  const map = m ? JSON.parse(m[1]) : {};
+  const wired = Object.keys(map).length;
   let have = 0;
-  CANDIES.forEach((c) => { if (fs.existsSync(path.join(DIR, fileFor(c)))) have++; });
-  const wired = (fs.readFileSync(MAP, 'utf8').match(/": "/g) || []).length;
+  Object.keys(map).forEach((id) => { if (fs.existsSync(path.join(DIR, map[id]))) have++; });
   console.log('candies      ' + CANDIES.length);
   console.log('files on disk ' + have);
   console.log('wired in photos.js ' + wired);
@@ -84,7 +87,17 @@ if (mode === 'check') {
    without hauling down the 2000px original. */
 const WIDTH = 800;
 
+/* Behind an HTTPS proxy (CI runners, cloud sessions) node's https module
+   ignores HTTPS_PROXY, so curl does the fetching there. */
 function download(url, dest, redirects) {
+  if (process.env.HTTPS_PROXY || process.env.https_proxy) {
+    return new Promise((resolve, reject) => {
+      const r = require('child_process').spawnSync('curl', ['-sfL', '--max-time', '90', '-o', dest, url]);
+      if (r.status !== 0) return reject(new Error('curl exit ' + r.status));
+      if (!fs.existsSync(dest) || fs.statSync(dest).size < 1024) { try { fs.unlinkSync(dest); } catch (e) {} return reject(new Error('suspiciously small')); }
+      resolve();
+    });
+  }
   return new Promise((resolve, reject) => {
     const get = url.indexOf('http://') === 0 ? http.get : https.get;
     get(url, { headers: { 'user-agent': 'yummyland-build' } }, (res) => {

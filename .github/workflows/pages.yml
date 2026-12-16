@@ -33,16 +33,6 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      # Pull the candy photos off the Shopify CDN and into the build, so the
-      # published site serves them itself. Deliberately not fatal: if the CDN
-      # is unreachable the candies keep their cdn.shopify.com urls and the
-      # site still works — it just has an external dependency that day.
-      - name: Fetch candy photos
-        continue-on-error: true
-        run: |
-          node tools/fetch-photos.js
-          node tools/fetch-photos.js --check
-
       # Hash the css/js urls. A browser must never end up holding a cached
       # copy of one script beside a fresh copy of another — that mismatch
       # fails silently and takes whole sections of the page down with it.

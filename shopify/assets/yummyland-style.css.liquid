@@ -301,7 +301,7 @@ body.modal-open { overflow: hidden; }
 .yummyland .sizecard.is-on .sizecard__radio { border-color: var(--ruby); background: var(--ruby); box-shadow: inset 0 0 0 5px #fff; }
 .yummyland .sizes + .muted { margin-top: 14px; }
 .yummyland .mini { display: grid; gap: 3px; flex: 0 0 auto; }
-.yummyland .mini__cup { width: 22px; height: 16px; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--paper); display: grid; place-items: center; font: 800 9px/1 var(--sans); color: var(--ruby); }
+.yummyland .mini__cup { width: 22px; height: 16px; padding: 0; border: 0; cursor: pointer; border-radius: 3px; overflow: hidden; background: var(--paper); display: grid; place-items: center; font: 800 9px/1 var(--sans); color: var(--ruby); }
 .yummyland .mini__cup img, .yummyland .mini__cup svg { width: 100%; height: 100%; object-fit: cover; }
 .yummyland .mini__cup.is-empty { border: 1px dashed var(--line-gold); background: #fff; }
 .yummyland .mini__cup.is-selected { box-shadow: 0 0 0 2px var(--gold); }
@@ -382,6 +382,21 @@ body.modal-open { overflow: hidden; }
 }
 .yummyland .colpick__btn:hover { border-color: var(--pink); }
 .yummyland .colpick__btn.is-on { border-color: var(--ruby); box-shadow: 0 0 0 1px var(--ruby); }
+.yummyland .colpick__btn { position: relative; }
+.yummyland .colpick__tick { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: #2fb57c; color: #fff; display: grid; place-items: center; }
+.yummyland .colpick__tick .ico { width: 13px; height: 13px; }
+.yummyland .sub--row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.yummyland .sub--row .link-btn { font: 700 14px var(--sans); }
+.yummyland .cupnote { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 14px; padding: 10px 14px; border-radius: var(--r); background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink-70); }
+.yummyland .cupnote .ico { flex: none; color: var(--ruby); margin-top: 2px; }
+.yummyland .cupnote--on { border-color: var(--gold); background: #fff8e1; }
+.yummyland .rpick { display: grid; gap: 8px; margin-top: 16px; }
+.yummyland .rpick__btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 0 8px; border: 2px solid var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
+.yummyland .rpick__btn:hover { border-color: var(--ruby); }
+.yummyland .rpick__art { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
+.yummyland .rpick__art img, .yummyland .rpick__art svg { width: 100%; height: 100%; object-fit: cover; }
+.yummyland .rpick__btn b { font: 800 13px/1 var(--sans); margin-top: 6px; }
+.yummyland .rpick__btn small { font-size: 11px; color: var(--ink-50); }
 .yummyland .colpick__btn b { font: 800 16px/1.1 var(--sans); }
 .yummyland .colpick__btn small { font-size: 12.5px; font-weight: 700; color: var(--pink); }
 .yummyland .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 20px; }

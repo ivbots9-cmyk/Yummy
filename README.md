@@ -165,7 +165,8 @@ tools/stamp-assets.js       ?v=<хеш> на css/js против смешанн�
 - **Netlify / Vercel** — конфиги в корне.
 - После выбора домена: `SITE_URL=https://домен node tools/build-seo.js`.
 
-Фото конфет: `node tools/fetch-photos.js` (скачать), `--check`, `--restore`.
+Фото конфет лежат в репозитории (`assets/img/candy/*.webp`, карта в `assets/js/photos.js`).
+Обновить с Shopify CDN: `node tools/fetch-photos.js` (`--check`, `--restore`).
 
 ## Перед запуском рекламы
 

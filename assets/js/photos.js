@@ -2,4 +2,41 @@
    candy id -> file in assets/img/candy/. Empty means every photo is
    served from the Shopify CDN. Do not edit by hand. */
 window.YL = window.YL || {};
-window.YL.PHOTOS = {};
+window.YL.PHOTOS = {
+  "gummy-bears-12": "gummy-bears-12.webp",
+  "peach-rings": "peach-rings.webp",
+  "gummy-worms": "gummy-worms.webp",
+  "worm-mini": "worm-mini.webp",
+  "gummy-sharks": "gummy-sharks.webp",
+  "blue-raspberry-rings": "blue-raspberry-rings.webp",
+  "watermelon-slices": "watermelon-slices.webp",
+  "gummy-butterflies": "gummy-butterflies.webp",
+  "gummy-frogs": "gummy-frogs.webp",
+  "gummy-berries": "gummy-berries.webp",
+  "bear-cubs": "bear-cubs.webp",
+  "bear-natural": "bear-natural.webp",
+  "worm-natural-mini": "worm-natural-mini.webp",
+  "bear-cherry": "bear-cherry.webp",
+  "bear-strawberry": "bear-strawberry.webp",
+  "bear-watermelon": "bear-watermelon.webp",
+  "bear-grapefruit": "bear-grapefruit.webp",
+  "bear-orange": "bear-orange.webp",
+  "bear-mango": "bear-mango.webp",
+  "bear-pineapple": "bear-pineapple.webp",
+  "bear-green-apple": "bear-green-apple.webp",
+  "bear-blue-raspberry": "bear-blue-raspberry.webp",
+  "bear-grape": "bear-grape.webp",
+  "bear-banana": "bear-banana.webp",
+  "sour-gummy-bears": "sour-gummy-bears.webp",
+  "sour-neon-worms": "sour-neon-worms.webp",
+  "worm-sour-mini-neon": "worm-sour-mini-neon.webp",
+  "worm-large-sour": "worm-large-sour.webp",
+  "swedish-fish": "swedish-fish.webp",
+  "sour-patch-kids": "sour-patch-kids.webp",
+  "jolly-assorted": "jolly-assorted.webp",
+  "jolly-cherry": "jolly-cherry.webp",
+  "jolly-watermelon": "jolly-watermelon.webp",
+  "jolly-green-apple": "jolly-green-apple.webp",
+  "jolly-blue-raspberry": "jolly-blue-raspberry.webp",
+  "jolly-grape": "jolly-grape.webp"
+};

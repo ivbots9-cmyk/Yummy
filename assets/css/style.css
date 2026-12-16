@@ -351,7 +351,7 @@ button.cup:hover { transform: translateY(-2px); }
 
 /* phone strip mini tray */
 .mini { display: grid; gap: 3px; flex: 0 0 auto; }
-.mini__cup { width: 22px; height: 16px; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--paper); display: grid; place-items: center; font: 800 9px/1 var(--sans); color: var(--ruby); }
+.mini__cup { width: 22px; height: 16px; padding: 0; border: 0; cursor: pointer; border-radius: 3px; overflow: hidden; background: var(--paper); display: grid; place-items: center; font: 800 9px/1 var(--sans); color: var(--ruby); }
 .mini__cup img, .mini__cup svg { width: 100%; height: 100%; object-fit: cover; }
 .mini__cup.is-empty { border: 1px dashed var(--line-gold); background: #fff; }
 .mini__cup.is-selected { box-shadow: 0 0 0 2px var(--gold); }
@@ -448,6 +448,21 @@ button.cup:hover { transform: translateY(-2px); }
 }
 .colpick__btn:hover { border-color: var(--pink); }
 .colpick__btn.is-on { border-color: var(--ruby); box-shadow: 0 0 0 1px var(--ruby); }
+.colpick__btn { position: relative; }
+.colpick__tick { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: #2fb57c; color: #fff; display: grid; place-items: center; }
+.colpick__tick .ico { width: 13px; height: 13px; }
+.sub--row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sub--row .link-btn { font: 700 14px var(--sans); }
+.cupnote { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 14px; padding: 10px 14px; border-radius: var(--r); background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink-70); }
+.cupnote .ico { flex: none; color: var(--ruby); margin-top: 2px; }
+.cupnote--on { border-color: var(--gold); background: #fff8e1; }
+.rpick { display: grid; gap: 8px; margin-top: 16px; }
+.rpick__btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 0 8px; border: 2px solid var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
+.rpick__btn:hover { border-color: var(--ruby); }
+.rpick__art { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
+.rpick__art img, .rpick__art svg { width: 100%; height: 100%; object-fit: cover; }
+.rpick__btn b { font: 800 13px/1 var(--sans); margin-top: 6px; }
+.rpick__btn small { font-size: 11px; color: var(--ink-50); }
 .colpick__btn b { font: 800 16px/1.1 var(--sans); }
 .colpick__btn small { font-size: 12.5px; font-weight: 700; color: var(--pink); }
 .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 20px; }

@@ -97,7 +97,7 @@ window.YL = window.YL || {};
     return '<div class="mini" style="grid-template-columns:repeat(' + size().cols + ',1fr)">' +
       box.cups.map(function (id, i) {
         var c = id && YL.getCandy(id);
-        return '<span class="mini__cup' + (c ? '' : ' is-empty') + (selected === i ? ' is-selected' : '') + '"' +
+        return '<span class="mini__cup' + (c ? '' : ' is-empty') + (selected === i ? ' is-selected' : '') + '" data-cup="' + i + '" role="button" tabindex="0"' +
           (c ? ' style="background:' + c.swatch + '"' : '') + ' title="Cup ' + (i + 1) + (c ? ': ' + esc(c.name) : ' — empty') + '">' +
           (c ? YL.candyTile(c, { px: 120, density: 3 }) : (i + 1)) + '</span>';
       }).join('') + '</div>';
@@ -172,14 +172,17 @@ window.YL = window.YL || {};
   function stepCups() {
     var n = size().cups;
     return head('Pick your candy', 'Take one of our ready boxes, or fill the ' + n + ' cups yourself. Tap a cup in the box to choose which one you are filling.') +
-      '<h3 class="sub">Ready boxes — one tap fills all ' + n + ' cups</h3>' +
+      '<h3 class="sub sub--row">Ready boxes — one tap fills all ' + n + ' cups' +
+      (YL.boxFilled(box) ? '<button type="button" class="link-btn" data-clear-cups>' + YL.icon('refresh') + ' Clear &amp; start over</button>' : '') + '</h3>' +
       '<div class="colpick">' + YL.COLLECTIONS.map(function (c) {
         var on = box.collection === c.id && YL.collectionCups(c, box.size).join() === box.cups.join();
-        return '<button type="button" class="colpick__btn' + (on ? ' is-on' : '') + '" data-use-col="' + c.id + '">' +
+        return '<button type="button" class="colpick__btn' + (on ? ' is-on' : '') + '" data-use-col="' + c.id + '" aria-pressed="' + on + '">' +
+          (on ? '<span class="colpick__tick">' + YL.icon('check') + '</span>' : '') +
           '<span class="colpick__dots" style="grid-template-columns:repeat(' + size().cols + ',12px)">' + dots(c) + '</span>' +
-          '<b>' + esc(c.name) + '</b><small>' + esc(c.tag) + '</small></button>';
+          '<b>' + esc(c.name) + '</b><small>' + (on ? 'In your box' : esc(c.tag)) + '</small></button>';
       }).join('') + '</div>' +
       '<h3 class="sub">Or choose cup by cup</h3>' +
+      cupsStatus() +
       '<div class="filters" role="group" aria-label="Candy type">' + YL.TYPES.map(function (t) {
         return '<button type="button" class="chip' + (filter.type === t.id ? ' is-on' : '') + '" data-type="' + t.id + '">' + t.name + '</button>';
       }).join('') + '</div>' +
@@ -201,9 +204,56 @@ window.YL = window.YL || {};
       }).join('') +
       '<small class="muted">Packed in a room that also handles nuts — check the label for serious allergies.</small>' +
       '</div>' +
-      '<div class="candies">' + candyCards() + '</div>' +
-      '<div class="cups-tools">' +
-      '<button type="button" class="link-btn" data-clear-cups>' + YL.icon('refresh') + ' Empty all cups</button></div>';
+      '<div class="candies">' + candyCards() + '</div>';
+  }
+
+  /* what happens when they tap a candy next — said out loud, because
+     after a ready box every cup is full and "nothing happens" reads as broken */
+  function cupsStatus() {
+    var n = size().cups;
+    if (selected != null) {
+      return '<p class="cupnote cupnote--on">' + YL.icon('arrow') + '<span>Swapping <b>cup ' + (selected + 1) + '</b>' +
+        (box.cups[selected] ? ' (' + esc(YL.getCandy(box.cups[selected]).label) + ')' : '') +
+        ' — tap any candy below. <button type="button" class="link-btn" data-unselect>Cancel</button></span></p>';
+    }
+    if (YL.boxComplete(box)) {
+      return '<p class="cupnote">' + YL.icon('check') + '<span>All ' + n + ' cups are full. Tap a candy below to <b>swap it in</b>, ' +
+        'tap a cup in the box to pick which one, or <button type="button" class="link-btn" data-clear-cups>empty all cups</button>.</span></p>';
+    }
+    return '<p class="cupnote">' + YL.icon('plus') + '<span>Next candy goes into <b>cup ' + (box.cups.indexOf(null) + 1) + '</b>. Tap a cup in the box to choose another.</span></p>';
+  }
+
+  /* the box is full and no cup is picked: ask which one gives way */
+  function openReplace(id) {
+    var c = YL.getCandy(id);
+    var el = document.createElement('div');
+    el.className = 'modal is-on';
+    el.innerHTML = '<div class="modal__box" role="dialog" aria-modal="true" aria-label="Which cup should ' + esc(c.label) + ' replace?">' +
+      '<button type="button" class="modal__close" data-close aria-label="Close">' + YL.icon('x') + '</button>' +
+      '<span class="eyebrow">Your box is full</span><h3 class="modal__title">Which cup should ' + esc(c.label) + ' replace?</h3>' +
+      '<div class="rpick" style="grid-template-columns:repeat(' + size().cols + ',1fr)">' + box.cups.map(function (cid, i) {
+        var k = YL.getCandy(cid);
+        return '<button type="button" class="rpick__btn" data-repl="' + i + '">' +
+          '<span class="rpick__art">' + (k ? YL.candyTile(k, { px: 240, density: 3 }) : '') + '</span>' +
+          '<b>Cup ' + (i + 1) + '</b><small>' + (k ? esc(k.label) : 'empty') + '</small></button>';
+      }).join('') + '</div>' +
+      '<p class="muted small" style="margin-top:12px">Or <button type="button" class="link-btn" data-close data-clear-cups>empty all cups</button> and start over.</p></div>';
+    root.appendChild(el);
+    document.body.classList.add('modal-open');
+    function close() { document.removeEventListener('keydown', onKey); el.remove(); document.body.classList.remove('modal-open'); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    el.addEventListener('click', function (e) {
+      var r = e.target.closest('[data-repl]');
+      if (r) {
+        e.stopPropagation();
+        close();
+        selected = parseInt(r.getAttribute('data-repl'), 10);
+        putCandy(id);
+        return;
+      }
+      if (e.target === el || e.target.closest('[data-close]')) { close(); }
+    });
   }
 
   function target() {
@@ -216,7 +266,7 @@ window.YL = window.YL || {};
     var tiles = YL.candyTiles(filter.type, filter.color, filter.diets);
     if (!tiles.length) return '<p class="muted">Nothing matches those filters yet — try clearing a colour or a dietary chip.</p>';
     var t = target();
-    var addLabel = t == null ? 'Tap a cup to swap' : 'Add to cup ' + (t + 1);
+    var addLabel = t == null ? 'Swap into a cup' : 'Add to cup ' + (t + 1);
     return tiles.map(function (tile) {
       if (tile.type === 'group') {
         var g = tile.group;
@@ -236,14 +286,14 @@ window.YL = window.YL || {};
         YL.candyTile(c) + '</button>' +
         '<div class="candy__body"><span class="candy__brand">' + esc(c.brand) + (c.nuts ? ' · contains nuts' : '') + '</span>' +
         '<b>' + esc(c.name) + '</b><p>' + esc(c.about) + '</p>' +
-        '<button type="button" class="btn btn--line btn--sm" data-add="' + c.id + '"' + (t == null ? ' disabled' : '') + '>' +
+        '<button type="button" class="btn btn--line btn--sm" data-add="' + c.id + '">' +
         YL.icon('plus') + ' ' + addLabel + '</button></div></article>';
     }).join('');
   }
 
   function putCandy(id) {
     var t = target();
-    if (t == null) { YL.toast('All ' + size().cups + ' cups are full — tap a cup in the box to swap it.'); return; }
+    if (t == null) { openReplace(id); return; }
     box.cups[t] = id;
     selected = null;
     save();
@@ -506,7 +556,7 @@ window.YL = window.YL || {};
      --------------------------------------------------------------- */
   function bind() {
     root.addEventListener('click', function (e) {
-      var t = e.target.closest('button, [data-go], [data-peek]');
+      var t = e.target.closest('button, [data-go], [data-peek], [data-cup]');
       if (!t || !root.contains(t)) return;
       var d = t.dataset;
 
@@ -533,7 +583,15 @@ window.YL = window.YL || {};
         render();
         return;
       }
-      if (d.useCol) { useCollection(d.useCol); return; }
+      if (d.useCol) {
+        var cur = YL.getCollection(d.useCol);
+        if (box.collection === d.useCol && cur && YL.collectionCups(cur, box.size).join() === box.cups.join()) {
+          box.cups = box.cups.map(function () { return null; }); box.collection = null; selected = null;
+          save(); render(); YL.toast(cur.name + ' removed — cups are empty again.');
+          return;
+        }
+        useCollection(d.useCol); return;
+      }
 
       if (d.cup != null) {
         var i = parseInt(d.cup, 10);
@@ -555,8 +613,10 @@ window.YL = window.YL || {};
         box.cups = box.cups.map(function () { return null; });
         box.collection = null; selected = null;
         save(); render();
+        YL.toast('Cups emptied — pick a ready box or fill them one by one.');
         return;
       }
+      if (t.hasAttribute('data-unselect')) { selected = null; render(); return; }
       if (d.type) { filter.type = d.type; render(); return; }
       if (d.color != null) { filter.color = d.color && filter.color !== d.color ? d.color : null; render(); return; }
       if (d.diet) {
